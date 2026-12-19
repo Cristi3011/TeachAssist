@@ -55,6 +55,7 @@ export class App {
 
   logout() {
     localStorage.removeItem('teachassist_user');
+    localStorage.removeItem('teachassist_token');
     window.dispatchEvent(new Event('auth:logout'));
     this.currentUser.set(null);
     this.router.navigate(['/']);
