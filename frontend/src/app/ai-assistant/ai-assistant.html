@@ -1,0 +1,47 @@
+<main class="chat-page">
+  <section class="chat-card" aria-label="Asistent AI">
+    <header class="chat-header">
+      <div>
+        <h1>TeachAssist AI</h1>
+        <p>Asistent pentru explicarea conceptelor și pregătirea pentru test</p>
+      </div>
+      <button type="button" class="clear-button" (click)="clearChat()" [disabled]="loading">
+        Conversație nouă
+      </button>
+    </header>
+
+    <div class="messages" #messagesContainer aria-live="polite">
+      <article
+        *ngFor="let item of messages"
+        class="message"
+        [class.message--user]="item.role === 'user'"
+        [class.message--assistant]="item.role === 'assistant'"
+      >
+        <span class="message__role">
+          {{ item.role === 'user' ? 'Tu' : 'TeachAssist AI' }}
+        </span>
+        <div class="message__content">{{ item.content }}</div>
+      </article>
+
+      <article *ngIf="loading" class="message message--assistant">
+        <span class="message__role">TeachAssist AI</span>
+        <div class="message__content">Se generează răspunsul...</div>
+      </article>
+    </div>
+
+    <form class="chat-form" (ngSubmit)="sendMessage()">
+      <input
+        name="message"
+        [(ngModel)]="message"
+        placeholder="Scrie o întrebare..."
+        autocomplete="off"
+        [disabled]="loading"
+      />
+      <button type="submit" [disabled]="loading || !message.trim()">Trimite</button>
+    </form>
+
+    <p class="ai-disclaimer">
+      Răspunsurile sunt generate de AI și pot conține erori. Verifică informațiile importante cu materialele cursului.
+    </p>
+  </section>
+</main>

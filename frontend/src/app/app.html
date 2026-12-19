@@ -8,6 +8,11 @@
 
     <ng-container *ngIf="currentUser()">
       <div class="user-wrapper">
+        <button
+          *ngIf="currentUser()?.role?.toLowerCase() === 'student'"
+          class="nav-btn nav-btn--secondary"
+          [routerLink]="['/ai-assistant']"
+        >Asistent AI</button>
         <button *ngIf="isAdmin()" class="nav-btn nav-btn--secondary" [routerLink]="['/admin']">Administrare</button>
         <span class="avatar-button" (click)="$event.stopPropagation(); toggleUserMenu()">
           <app-avatar [name]="currentUser()?.username" [src]="currentUser()?.avatarUrl" [color]="currentUser()?.avatarColor ?? null" [size]="36"></app-avatar>

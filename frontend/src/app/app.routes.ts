@@ -8,6 +8,7 @@ import { AttendanceMark } from './attendance/attendance';
 import { CourseStudents } from './course-students/course-students';
 import { Admin } from './admin/admin';
 import { AssignmentDetails } from './assignment-details/assignment-details';
+import { AiAssistant } from './ai-assistant/ai-assistant';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -18,5 +19,6 @@ export const routes: Routes = [
   { path: 'dashboard', component: Dashboard },
   { path: 'attendance/mark', component: AttendanceMark },
   { path: 'admin', component: Admin },
+  { path: 'ai-assistant', component: AiAssistant },
   { path: '', component: Home },
 ];
